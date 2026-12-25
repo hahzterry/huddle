@@ -11,15 +11,15 @@ import "./flow.css";
 import "./how.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://huddle-nu-two.vercel.app"),
-  title: "Huddle: plan it together, then burn the chat",
-  description: "Talk it out with your group. Huddle turns the chat into one plan and gives everyone a ticket with their tasks and their share of the bill.",
+  metadataBase: new URL("https://chat.lumeebooth.com"),
+  title: "Lumee Booth Chat",
+  description: "Talk it out with your group. Lumee Booth Chat turns the chat into one plan and gives everyone a ticket with their tasks and their share of the bill.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Huddle", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Lumee Booth Chat", statusBarStyle: "default" },
   openGraph: {
-    title: "Huddle: plan it together, then burn the chat",
+    title: "Lumee Booth Chat",
     description: "Turn the group chat into one plan. No app, no sign-up.",
-    siteName: "Huddle",
+    siteName: "Lumee Booth Chat",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
