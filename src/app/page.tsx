@@ -7,9 +7,9 @@ import SiteNav from "@/components/SiteNav";
 import { setMemberId } from "@/lib/session";
 
 const EXAMPLES = [
-  "Saturday dinner in Indiranagar, 6 of us, ₹800 each",
-  "Movie night this Friday, something funny",
-  "Goa trip in January, 4 friends",
+  "Saturday dinner in Midtown Atlanta, 6 of us, $40 each",
+  "Friday movie night in Chicago, 4 friends, $25 each",
+  "Miami weekend trip in January, 4 friends, $300 each",
 ];
 
 const TICKER = [
@@ -19,7 +19,7 @@ const TICKER = [
   "“who's booking?”",
   "“wait what time again”",
   "“I'll pay you back later”",
-  "“can someone summarise?”",
+  "“can someone summarize?”",
 ];
 
 export default function Home() {
@@ -36,7 +36,7 @@ export default function Home() {
     setBusy(true);
     setError(null);
     try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const tz = Intl.DateTimeFormat("en-US").resolvedOptions().timeZone || "America/New_York";
       const res =
         mode === "paste"
           ? await fetch("/api/huddle/import", {
@@ -74,7 +74,7 @@ export default function Home() {
             Plan it together. <em>Burn the chat.</em>
           </h1>
           <p className="l-lede">
-            Huddle turns a messy group chat into one live plan. Real places, a fair bill split, and who&rsquo;s
+            Lumee Huddle turns a messy group chat into one live plan. Real places, a fair bill split in U.S. dollars, and who&rsquo;s
             doing what, built while you talk. Then the chat burns and everyone leaves with a ticket.
           </p>
           <div className="l-ctas">
@@ -91,38 +91,38 @@ export default function Home() {
         <div className="l-collage" aria-hidden="true">
           <div className="l-card l-chatcard">
             <span className="label">Group chat · 247 unread</span>
-            <div className="l-bubble">Sat? Sun? I&rsquo;m free after 7</div>
-            <div className="l-bubble">nothing over ₹600 pls 😭</div>
-            <div className="l-bubble">I&rsquo;m veg btw</div>
+            <div className="l-bubble">Sat? Sun? I&rsquo;m free after 7 PM</div>
+            <div className="l-bubble">nothing over $40 please 😭</div>
+            <div className="l-bubble">I&rsquo;m vegetarian btw</div>
             <div className="l-bubble">idk you guys pick</div>
           </div>
           <div className="l-card l-plancard">
             <span className="label">Live plan</span>
             <h3>Saturday dinner</h3>
-            <div className="l-mini-clash">Rooftop vs Sam&rsquo;s ₹600 cap → pick one</div>
+            <div className="l-mini-clash">Rooftop vs Sam&rsquo;s $40 cap → pick one</div>
             <div className="l-mini-facts">
               <div>
                 <span className="label">When</span>
-                <b>Sat, 8 pm</b>
+                <b>Sat, 8:00 PM</b>
               </div>
               <div>
                 <span className="label">Where</span>
-                <b>Toit · 4.5★</b>
+                <b>Midtown Atlanta, GA</b>
               </div>
               <div>
                 <span className="label">Budget</span>
-                <b>₹600 each</b>
+                <b>$40 each</b>
               </div>
               <div>
                 <span className="label">Tasks</span>
-                <b>Priya books</b>
+                <b>Maya books</b>
               </div>
             </div>
           </div>
           <div className="l-card l-ticketcard">
             <span className="label">Admit one · Sam</span>
             <strong>Bring the cake</strong>
-            <span>Pay Aryan ₹400</span>
+            <span>Pay Alex $25</span>
           </div>
         </div>
       </header>
@@ -150,8 +150,7 @@ export default function Home() {
         <div className="l-section-head">
           <h2 id="bn-title" className="l-h2">What makes it work</h2>
           <p className="l-lede" style={{ margin: 0, maxWidth: "34ch" }}>
-            The screen changes with the conversation. The maths and the rules are done in code, so they&rsquo;re
-            always right.
+            The screen changes with the conversation. The math and the rules are handled in code for consistent calculations.
           </p>
         </div>
         <div className="bn-grid">
@@ -161,11 +160,11 @@ export default function Home() {
             <p>Actual restaurants with ratings and map links, checked against everyone&rsquo;s budget and diet.</p>
             <div className="bn-demo bn-option" aria-hidden="true">
               <div className="bn-option-head">
-                <b>Moai, Koramangala</b>
-                <span>4.6★</span>
+                <b>Midtown restaurant</b>
+                <span>Sample option</span>
               </div>
               <ul>
-                <li>Veg menu for Priya</li>
+                <li>Vegetarian options for Maya</li>
                 <li>Fits everyone&rsquo;s budget</li>
               </ul>
             </div>
@@ -198,25 +197,25 @@ export default function Home() {
           <article className="bn-card bn-paste">
             <span className="bn-tag label">Bring your chat</span>
             <h3>Paste the group chat</h3>
-            <p>Export from WhatsApp and paste it in. Everything already said turns into the plan.</p>
+            <p>Paste messages from your group text, iMessage or WhatsApp. Turn the conversation into a plan.</p>
             <div className="bn-demo bn-pastebox" aria-hidden="true">
-              <span>9:15 PM - Priya: I&rsquo;m veg</span>
-              <span>9:16 PM - Sam: max 600</span>
+              <span>9:15 PM - Maya: I&rsquo;m vegetarian</span>
+              <span>9:16 PM - Sam: $40 max</span>
             </div>
           </article>
 
           <article className="bn-card bn-split">
             <span className="bn-tag label">Fair money</span>
             <h3>The bill splits itself</h3>
-            <p>The fewest payments to settle up, worked out in code.</p>
+            <p>Settle up in U.S. dollars (USD) with the fewest payments, calculated in code.</p>
             <ul className="bn-demo bn-pays" aria-hidden="true">
               <li>
-                <span>Sam → Priya</span>
-                <b>₹400</b>
+                <span>Sam → Maya</span>
+                <b>$10</b>
               </li>
               <li>
-                <span>Sam → Aryan</span>
-                <b>₹100</b>
+                <span>Sam → Alex</span>
+                <b>$25</b>
               </li>
             </ul>
           </article>
@@ -246,12 +245,12 @@ export default function Home() {
             </div>
             <div className="bn-demo bn-stub" aria-hidden="true">
               <div className="bn-stub-top">
-                <b>Huddle</b>
+                <b>Lumee Huddle</b>
                 <span>Admit one</span>
               </div>
               <div className="bn-stub-name">Sam</div>
               <div className="bn-stub-when">
-                <b>Fri 25</b> 9:00 pm · Moai
+                <b>Sat, Jan 9</b> 8:00 PM · Midtown
               </div>
               <div className="bn-stub-qr" />
             </div>
@@ -308,7 +307,7 @@ export default function Home() {
                       className="b-input"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      placeholder="e.g. Saturday dinner, 6 of us"
+                      placeholder="e.g. Saturday dinner in Atlanta, 6 guests, $40 each"
                       maxLength={140}
                       required
                     />
@@ -336,7 +335,7 @@ export default function Home() {
                     className="b-input l-paste"
                     value={chat}
                     onChange={(e) => setChat(e.target.value)}
-                    placeholder={"WhatsApp: open the group \u2192 \u22ee \u2192 More \u2192 Export chat \u2192 Without media, then paste it here.\n\nOr just type lines like:\nPriya: Saturday works, max 800\nSam: I'm free after 9"}
+                    placeholder={"Copy and paste messages from your group text, iMessage or WhatsApp. Include names so everyone can be identified.\n\nExample:\nMaya: Saturday works, $40 max\nSam: I'm free after 7 PM"}
                     rows={7}
                     maxLength={120000}
                     required
@@ -366,7 +365,7 @@ export default function Home() {
               <button className="b-btn b-btn-lg l-start-cta" disabled={busy}>
                 {busy ? (mode === "paste" ? "Reading the chat…" : "Starting…") : mode === "paste" ? "Turn chat into a plan →" : "Start huddle →"}
               </button>
-              <p className="l-start-fine">Next screen: your invite link, ready to copy or send on WhatsApp.</p>
+              <p className="l-start-fine">Next screen: your invite link, ready to share by text, iMessage, WhatsApp or email.</p>
             </div>
           </form>
         </div>
@@ -376,7 +375,7 @@ export default function Home() {
 
       <footer className="l-footer">
         <div className="l-wrap">
-          <span>Built for the OpenUI &ldquo;Burn the Chat&rdquo; buildathon.</span>
+          <span>Lumee Huddle by Lumee Booth. Originally built for the OpenUI &ldquo;Burn the Chat&rdquo; buildathon.</span>
           <span className="l-stack label">
             <span>OpenUI</span>
             <span>Nebius</span>
